@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$100 a month compound interest calculator: 10 to 30 years | Stepwell Financial</title>
+<title>$100 a Month for 20 Years: Compound Interest Calculator</title>
 <meta name="description" content="Free calculator: what $100 a month could grow to at an example 5% rate, with exact figures for 10, 20 and 30 years. Change any number. No sign up.">
 <link rel="canonical" href="https://thecompoundcalc.com/100-a-month-for-20-years/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="$100 a month compound interest calculator: 10 to 30 years | Stepwell Financial">
+<meta property="og:title" content="$100 a Month for 20 Years: Compound Interest Calculator">
 <meta property="og:description" content="Free calculator: what $100 a month could grow to at an example 5% rate, with exact figures for 10, 20 and 30 years. Change any number. No sign up.">
 <meta property="og:url" content="https://thecompoundcalc.com/100-a-month-for-20-years/">
 <meta property="og:site_name" content="Stepwell Financial">
@@ -22,6 +22,25 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5132'/%3E%3Cpath d='M7 23l6-6 4 4 8-9' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/extras.css">
+<link rel="stylesheet" href="/print.css" media="print">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "$100 a Month for 20 Years: Compound Interest Calculator",
+  "url": "https://thecompoundcalc.com/100-a-month-for-20-years/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Free calculator: what $100 a month could grow to at an example 5% rate, with exact figures for 10, 20 and 30 years. Change any number. No sign up.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Stepwell Financial",
+    "url": "https://stepwellfinancial.com/"
+  }
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,28 +72,32 @@
       <div class="field">
         <label for="principal">Initial deposit</label>
         <div class="affix"><span aria-hidden="true">$</span>
-          <input id="principal" name="principal" inputmode="decimal" autocomplete="off" value="0" aria-describedby="principal-err">
+          <input id="principal" name="principal" inputmode="decimal" autocomplete="off" value="0" aria-describedby="principal-hint principal-err">
         </div>
+        <p class="hint" id="principal-hint">0 to 100,000,000. Digits only, like 10,000.</p>
         <p class="err" id="principal-err" role="alert"></p>
       </div>
       <div class="field">
         <label for="monthly">Monthly contribution</label>
         <div class="affix"><span aria-hidden="true">$</span>
-          <input id="monthly" name="monthly" inputmode="decimal" autocomplete="off" value="100" aria-describedby="monthly-err">
+          <input id="monthly" name="monthly" inputmode="decimal" autocomplete="off" value="100" aria-describedby="monthly-hint monthly-err">
         </div>
+        <p class="hint" id="monthly-hint">0 to 1,000,000. Digits only, like 100.</p>
         <p class="err" id="monthly-err" role="alert"></p>
       </div>
       <div class="field">
         <label for="ratePct">Annual interest rate</label>
         <div class="affix suffix">
-          <input id="ratePct" name="ratePct" inputmode="decimal" autocomplete="off" value="5" aria-describedby="ratePct-err">
+          <input id="ratePct" name="ratePct" inputmode="decimal" autocomplete="off" value="5" aria-describedby="ratePct-hint ratePct-err">
           <span aria-hidden="true">%</span>
         </div>
+        <p class="hint" id="ratePct-hint">0 to 50, up to 2 decimals. Use a dot, like 4.5.</p>
         <p class="err" id="ratePct-err" role="alert"></p>
       </div>
       <div class="field">
         <label for="years">Years to grow</label>
-        <input id="years" name="years" inputmode="numeric" autocomplete="off" value="20" aria-describedby="years-err">
+        <input id="years" name="years" inputmode="numeric" autocomplete="off" value="20" aria-describedby="years-hint years-err">
+        <p class="hint" id="years-hint">Whole years, 1 to 100.</p>
         <p class="err" id="years-err" role="alert"></p>
       </div>
       <div class="field">
@@ -98,13 +121,14 @@
         <button type="reset" class="btn ghost">Reset to the home page example</button>
         <span id="copy-status" class="muted" aria-live="polite"></span>
       </div>
+      <p class="jump"><a href="#results">Jump to results</a></p>
       <div class="field share" id="share-box" hidden>
         <label for="share-url">Link to these numbers</label>
         <input id="share-url" type="text" readonly autocomplete="off" spellcheck="false" value="">
       </div>
     </form>
 
-    <div class="panel results">
+    <div class="panel results" id="results" tabindex="-1">
       <h2 class="label">Compound vs simple interest</h2>
       <div class="chart" id="chart" role="img" aria-label="Growth chart comparing compound and simple interest over 20 years"></div>
       <ul class="legend">
@@ -118,7 +142,7 @@
         <div><dt>Compounding adds</dt><dd id="out-diff">$5,153.37</dd><dd class="more" id="out-diff-more">+14.3% more than the simple balance</dd></div>
       </dl>
       <p class="muted" id="out-summary" aria-live="polite">You put in $24,000.00. With compound interest, $17,103.37 of the final balance is interest.</p>
-      <p class="disclaimer">For education only, not financial advice. The 5% starting rate is only an example, so choose your own. Real returns vary and are not guaranteed. Taxes, fees and inflation are not included.</p>
+      <p class="disclaimer">For education only. The 5% starting rate is only an example, so choose your own. Real returns vary and are not guaranteed. Taxes, fees and inflation are not included.</p>
     </div>
   </section>
 
@@ -126,6 +150,11 @@
     <noscript><p class="muted">This table shows the default example for this page: $0 to start, then $100 added at the end of each month, 5% a year, 20 years, compounded monthly. The calculator needs JavaScript to change it.</p></noscript>
     <details id="table-details">
       <summary>Year by year breakdown</summary>
+      <div class="table-tools">
+        <button type="button" id="copy-table" class="btn ghost">Copy table</button>
+        <button type="button" id="download-csv" class="btn ghost">Download CSV</button>
+        <span id="table-status" class="muted" aria-live="polite"></span>
+      </div>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Year</th><th scope="col">Money put in</th><th scope="col">Compound interest earned</th><th scope="col">Compound balance</th><th scope="col">Simple interest balance</th></tr></thead>
@@ -158,8 +187,8 @@
 
   <article class="guide wrap">
     <h2>What $100 a month could grow to</h2>
-    <p>At an example rate of 5% compounded monthly, $100 added at the end of each month, with no starting balance, would grow to $15,528.23 after 10 years, $41,103.37 after 20 and $83,225.86 after 30. For illustration only. Real returns vary and are not guaranteed. For education only, not financial advice.</p>
-    <p>At the same example rate of 5% compounded monthly, with $100 added at the end of each month and no starting balance, the 20-year figure is $41,103.37. Of that, $24,000.00 is money you put in (240 payments of $100) and $17,103.37 is interest. Going from 10 to 20 years doubles the time, but the balance is more than two and a half times as large, because the later years earn interest on a bigger balance. For illustration only. Real returns vary and are not guaranteed. For education only, not financial advice.</p>
+    <p>At an example rate of 5% compounded monthly, $100 added at the end of each month, with no starting balance, would grow to $15,528.23 after 10 years, $41,103.37 after 20 and $83,225.86 after 30. For illustration only. Real returns vary and are not guaranteed.</p>
+    <p>At the same example rate of 5% compounded monthly, with $100 added at the end of each month and no starting balance, the 20-year figure is $41,103.37. Of that, $24,000.00 is money you put in (240 payments of $100) and $17,103.37 is interest. Going from 10 to 20 years doubles the time, but the balance is more than two and a half times as large, because the later years earn interest on a bigger balance. For illustration only. Real returns vary and are not guaranteed.</p>
     <p>To try your own case, change the monthly amount, the example rate or the years above. To see a 30-year result, set Years to grow to 30.</p>
 
     <h2>More examples</h2>
@@ -176,8 +205,8 @@
 <footer class="site-footer">
   <div class="wrap">
     <p class="footer-links"><a href="https://stepwellfinancial.com/about/">About</a> <a href="https://stepwellfinancial.com/privacy/">Privacy</a></p>
-    <p>Money education and free tools. Not financial advice.</p>
-    <p>For education only, not financial advice.</p>
+    <p>Money education and free tools.</p>
+    <p>For education only.</p>
     <p class="muted"><a href="https://stepwellfinancial.com/privacy/">No cookies, no tracking.</a> The calculator runs entirely in your browser.</p>
     <p class="muted">Last updated: <time datetime="2026-11-11">2026-11-11</time></p>
   </div>
@@ -187,5 +216,6 @@
 <script src="/saved.js" data-models="compound"></script>
 <script src="/scenario.js"></script>
 <script src="/app.js"></script>
+<script src="/extras.js"></script>
 </body>
 </html>

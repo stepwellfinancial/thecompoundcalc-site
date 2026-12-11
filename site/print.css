@@ -1,0 +1,16 @@
+/* print.css: loaded with media="print" only. Shows the numbers, the chart and the year by year table in dark ink
+ * on white; hides the header, buttons, saved scenarios, guide text and footer. Colours are set here, so a dark
+ * theme never prints as light text. The chart keeps its line styles (solid, dotted, dashed), so it reads without colour. */
+:root { --bg: #fff; --panel: #fff; --ink: #000; --muted: #222; --line: #888; --field-line: #555; --simple: #000; --brand: #000; --brand-ink: #fff; --contrib: #333; --interest: #000; --err: #000; color-scheme: light; }
+body { background: #fff; color: #000; font-size: 11pt; }
+.skip, .site-header, .actions, .jump, .share, .saved, .hint, .guide, .site-footer, .table-tools, noscript { display: none !important; }
+.calculator { display: block; padding: 0; }
+.panel, details { border: 1px solid #888; border-radius: 0; padding: 10px; margin: 0 0 10px; break-inside: avoid; }
+.hero { padding-top: 0; }
+.lede { display: none; }
+a { color: #000; text-decoration: none; }
+.chart .gap { opacity: .15; }
+.table-section { padding: 0; }
+summary { list-style: none; }
+th, td { white-space: normal; padding: 4px 6px; }
+tr { break-inside: avoid; }

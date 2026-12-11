@@ -1,0 +1,9 @@
+/* extras.css: styles for the additions in extras.js and the hint lines. Loaded after styles.css, which stays
+ * unchanged. Colours come from the variables styles.css already sets, so dark mode follows. */
+.hint { margin: 4px 0 0; font-size: .85rem; color: var(--muted); }
+.result-sentence { margin: 0 0 12px; font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+.table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.jump { margin: 12px 0 0; }
+.jump a { display: inline-block; padding: 10px 0; min-height: 44px; }
+@media (min-width: 821px) { .jump { display: none; } }
+#results:focus { outline: none; }
