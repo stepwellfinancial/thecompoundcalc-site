@@ -46,7 +46,7 @@
     else if (p > 0) start = dollars(p) + " with no monthly additions";
     else if (m > 0) start = dollars(m) + " " + when + ", with no starting balance";
     else start = "$0 to start and no monthly additions";
-    sentence.textContent = start + ", at " + r + "% a year compounded " + how + ", grows to " + shown + " in " + y + (y === 1 ? " year." : " years.");
+    sentence.textContent = start + ", at " + r + "% a year compounded " + how + ", would grow to " + shown + " in " + y + (y === 1 ? " year." : " years.");
     sentence.hidden = false;
   }
 
@@ -60,7 +60,7 @@
     var eg = EXAMPLE[k];
     if (text === "") el.textContent = "Enter a number, like " + eg + ".";
     else if (state === "partial") el.textContent = "This number looks unfinished. Write it like " + eg + ".";
-    else el.textContent = "Use digits only, like " + eg + ". Letters are not accepted.";
+    else el.textContent = "Use digits only, like " + eg + ".";
   }
 
   /* 3. Copy and download the table. */
